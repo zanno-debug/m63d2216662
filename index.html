@@ -59,12 +59,6 @@ button{font:inherit;cursor:pointer}
 #clue{min-height:3.2em;display:flex;align-items:center;justify-content:center;text-align:center;
   background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin-bottom:10px;font-size:.98rem}
 #clue b{color:var(--accent);margin-right:.4em;white-space:nowrap;flex:none}
-#keypad{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin:8px 0}
-#keypad button{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;
-  padding:9px 0;font-size:1.05rem;-webkit-tap-highlight-color:transparent}
-#keypad button:active{background:var(--sel)}
-#keypad .blank{visibility:hidden}
-#keypad .fn{font-size:.85rem;background:var(--bg)}
 .tools{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:6px 0 2px}
 .lists{font-size:.92rem}
 .lists h2{font-size:.95rem;margin:.8rem 0 .3rem;color:var(--sub)}
@@ -79,6 +73,15 @@ button{font:inherit;cursor:pointer}
   display:flex;align-items:center;justify-content:center;font-size:1.4rem;font-weight:700;position:relative}
 .slot i{position:absolute;right:3px;bottom:0;font-size:.7rem;font-style:normal;color:var(--key-line)}
 
+.off{display:none !important}
+#imebar{display:flex;gap:8px;margin:0 0 10px}
+#ime{flex:1;min-width:0;font-size:16px;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);
+  background:var(--card);color:var(--ink);text-align:left;letter-spacing:.04em}
+#imebar .btn{margin:0;white-space:nowrap;padding:8px 12px;font-size:.85rem}
+.hints{display:flex;gap:10px;justify-content:center;margin:22px 0 10px}
+.hints .btn{margin:0}
+.hints .btn.on{background:var(--sel);border-color:var(--accent)}
+.hintbox{max-width:30em;margin:6px auto 0;text-align:left;white-space:pre-wrap;font-size:.95rem}
 /* reveal */
 .reveal{text-align:center;padding:8px 8px 24px}
 .reveal .big{font-size:1.15rem;line-height:1.9;white-space:pre-line;font-weight:700;margin:14px 0 18px;color:var(--accent);letter-spacing:.06em;
@@ -106,7 +109,7 @@ button{font:inherit;cursor:pointer}
 <script>
 "use strict";
 const ITER = 600000;
-const PAYLOAD = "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";
+const PAYLOAD = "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";
 const $ = (s, r = document) => r.querySelector(s);
 const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 const norm = s => s.normalize("NFKC");
@@ -123,10 +126,6 @@ async function unseal(blob, text) {
   const pt = await crypto.subtle.decrypt({ name: "AES-GCM", iv }, key, ct);
   return JSON.parse(new TextDecoder().decode(pt));
 }
-const store = {
-  get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
-  set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
-};
 const shake = el => { el.classList.remove("shake"); void el.offsetWidth; el.classList.add("shake"); };
 
 let PASSWORD = "";
@@ -155,27 +154,10 @@ $("#gform").addEventListener("submit", ev => {
 });
 
 /* ---------------- crossword ---------------- */
-const DAK = { "か":"が","き":"ぎ","く":"ぐ","け":"げ","こ":"ご","さ":"ざ","し":"じ","す":"ず","せ":"ぜ","そ":"ぞ",
-  "た":"だ","ち":"ぢ","つ":"づ","て":"で","と":"ど","は":"ば","ひ":"び","ふ":"ぶ","へ":"べ","ほ":"ぼ","う":"ゔ" };
-const HAN = { "ば":"ぱ","び":"ぴ","ぶ":"ぷ","べ":"ぺ","ぼ":"ぽ" };
-const SMALL = { "つ":"っ","や":"ゃ","ゆ":"ゅ","よ":"ょ","あ":"ぁ","い":"ぃ","う":"ぅ","え":"ぇ","お":"ぉ","わ":"ゎ" };
-const rev = o => Object.fromEntries(Object.entries(o).map(([k, v]) => [v, k]));
-const cycleDak = ch => DAK[ch] ? DAK[ch] : HAN[ch] ? HAN[ch] : rev(HAN)[ch] ? rev(HAN)[ch] : rev(DAK)[ch] || ch;
-const cycleSmall = ch => SMALL[ch] ? SMALL[ch] : rev(SMALL)[ch] || ch;
-// 50音 layout: columns = あ か さ た な は ま や ら わ ; rows = あ段..お段
-const KEYS = [
-  "あかさたなはまやらわ",
-  "いきしちにひみ　り　",
-  "うくすつぬふむゆるん",
-  "えけせてねへめ　れー",
-  "おこそとのほもよろを"
-];
-
 function startCrossword(D) {
   const W = D.w, H = D.h;
   const fill = new Array(W * H).fill("");
-  const saved = store.get("cw_fill_v1");
-  if (saved) { try { const a = JSON.parse(saved); if (a.length === fill.length) a.forEach((v, i) => fill[i] = v); } catch (e) {} }
+  try { localStorage.removeItem("cw_fill_v1"); localStorage.removeItem("cw_mode"); } catch (e) {}  // nothing is kept between visits
   const nums = D.nums, kwIdx = D.kw;
   const wordsAt = new Map();  // idx -> {a:word, d:word}
   D.words.forEach((wd, wi) => wd.cells.forEach(i => {
@@ -183,7 +165,7 @@ function startCrossword(D) {
     wordsAt.get(i)[wd.dir] = wi;
   }));
   const circled = ["①","②","③","④","⑤","⑥","⑦","⑧","⑨","⑩"];
-  let sel = -1, dir = "a", bad = new Set(), lastPut = -1;
+  let sel = -1, dir = "a", bad = new Set();
 
   const app = $("#app");
   app.innerHTML = `
@@ -191,14 +173,14 @@ function startCrossword(D) {
     <div class="card"><p class="sub center" id="intro" style="margin:0;white-space:pre-wrap"></p></div>
     <div id="grid" style="--w:${W}"></div>
     <div id="clue" aria-live="polite"></div>
-    <div id="keypad"></div>
+    <div id="imebar"><input id="ime" type="text" lang="ja" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="ここに入力（フリックOK）" aria-label="こたえを入力"></div>
+    <div class="card lists" id="lists"></div>
     <div class="card center">
       <div class="sub">黄色いマスを ①から順に ならべると…</div>
       <div id="slots"></div>
       <button class="btn" id="open">こたえる</button>
       <p class="msg" id="omsg" role="status"></p>
-    </div>
-    <div class="card lists" id="lists"></div>`;
+    </div>`;
   document.title = D.title;
   $("h1").textContent = D.title;
   $("#intro").textContent = D.intro;
@@ -220,21 +202,31 @@ function startCrossword(D) {
     grid.appendChild(el); cellEls.push(el);
   }
 
-  // keypad
-  const kp = $("#keypad");
-  KEYS.forEach(row => [...row].forEach(ch => {
-    const b = document.createElement("button");
-    b.type = "button";
-    if (ch === "　") { b.className = "blank"; b.tabIndex = -1; }
-    else { b.textContent = ch; b.addEventListener("click", () => put(ch)); }
-    kp.appendChild(b);
-  }));
-  [["゛", () => modify(cycleDak)], ["小", () => modify(cycleSmall)], ["⌫", del]].forEach(([t, f]) => {
-    const b = document.createElement("button");
-    b.type = "button"; b.className = "fn"; b.textContent = t; b.addEventListener("click", f);
-    kp.appendChild(b);
+  // keyboard (flick) input: mirror what is typed in #ime into the cells of the active word
+  const ime = $("#ime");
+  let imeCells = [], imeN = 0;
+  function resetIme() {
+    const wd = activeWord();
+    imeCells = wd ? wd.cells.slice(Math.max(0, wd.cells.indexOf(sel))) : [];
+    imeN = 0; ime.value = "";
+  }
+  const kanaOnly = s => [...s.normalize("NFKC")].map(c => c.replace(/[ァ-ヶ]/g, m => String.fromCharCode(m.charCodeAt(0) - 0x60)))
+    .filter(c => /[ぁ-ゖー]/.test(c));
+  ime.addEventListener("input", () => {
+    if (/[^ぁ-ゖァ-ヶー]/.test(ime.value.normalize("NFKC"))) return;   // mid-conversion (kanji / space): wait
+    const s = kanaOnly(ime.value);
+    imeCells.forEach((ci, k) => {
+      if (k < s.length) fill[ci] = s[k]; else if (k < imeN) fill[ci] = "";
+      bad.delete(ci);
+    });
+    imeN = Math.min(s.length, imeCells.length);
+    if (imeCells.length) sel = imeCells[Math.min(s.length, imeCells.length - 1)];
+    render();
   });
-
+  ime.addEventListener("keydown", ev => {
+    if (ev.key === "Enter") { ev.preventDefault(); ime.blur(); }
+    else if (ev.key === "Backspace" && ime.value === "") { ev.preventDefault(); del(); resetIme(); }
+  });
   // clue lists
   const lists = $("#lists");
   [["a", "ヨコのカギ"], ["d", "タテのカギ"]].forEach(([d, label]) => {
@@ -246,7 +238,7 @@ function startCrossword(D) {
       li.dataset.w = wi;
       li.innerHTML = `<b>${wd.n}</b><span></span>`;
       li.lastChild.textContent = wd.clue;
-      li.addEventListener("click", () => { dir = d; selectCell(wd.cells.find(i => !fill[i]) ?? wd.cells[0], true); window.scrollTo({ top: 0, behavior: "smooth" }); });
+      li.addEventListener("click", () => { dir = d; selectCell(wd.cells.find(i => !fill[i]) ?? wd.cells[0], true); });
       ol.appendChild(li);
     });
     lists.append(h, ol);
@@ -264,35 +256,19 @@ function startCrossword(D) {
       if (i === sel && at.a !== undefined && at.d !== undefined) dir = dir === "a" ? "d" : "a";
       else if (at[dir] === undefined) dir = dir === "a" ? "d" : "a";
     }
-    sel = i; lastPut = -1; render();
+    sel = i; render();
+    resetIme(); ime.focus({ preventScroll: true });
   }
   function stepInWord(delta) {
     const wd = activeWord(); if (!wd) return;
     const p = wd.cells.indexOf(sel) + delta;
     if (p >= 0 && p < wd.cells.length) sel = wd.cells[p];
   }
-  function put(ch) {
-    if (sel < 0) return;
-    fill[sel] = ch; bad.delete(sel); lastPut = sel;
-    const wd = activeWord();
-    if (wd) {
-      const p = wd.cells.indexOf(sel);
-      const nxt = wd.cells.slice(p + 1).find(i => !fill[i]);
-      if (nxt !== undefined) sel = nxt; else stepInWord(1);
-    }
-    persist(); render();
-  }
-  function modify(fn) {
-    // ゛/小 apply to the cell just typed (selection has already moved on) or to the selected filled cell
-    const t = (sel >= 0 && fill[sel]) ? sel : lastPut;
-    if (t >= 0 && fill[t]) { fill[t] = fn(fill[t]); bad.delete(t); persist(); render(); }
-  }
   function del() {
     if (sel < 0) return;
     if (fill[sel]) fill[sel] = ""; else { stepInWord(-1); fill[sel] = ""; }
-    lastPut = -1; bad.delete(sel); persist(); render();
+    bad.delete(sel); render();
   }
-  function persist() { store.set("cw_fill_v1", JSON.stringify(fill)); }
 
   function render() {
     const wd = activeWord();
@@ -350,7 +326,7 @@ function startCrossword(D) {
     document.title = F.title;
     // keep the solved grid on top; drop everything used for solving
     $("#intro").parentElement.remove();
-    ["#clue", "#keypad", "#lists"].forEach(s => $(s).remove());
+    ["#clue", "#imebar", "#lists"].forEach(s => $(s).remove());
     $("#open").closest(".card").remove();
     cellEls.forEach((el, i) => {
       if (!D.cells[i]) return;
@@ -361,9 +337,22 @@ function startCrossword(D) {
     $("h1").textContent = F.title;
     const box = document.createElement("div");
     box.className = "reveal";
-    box.innerHTML = `<div class="big"></div><p class="fade"></p>`;
+    box.innerHTML = `<div class="big"></div><p class="fade"></p><div class="hints"></div><div class="hintbox card off"></div>`;
     if (F.place) $(".big", box).textContent = F.place; else $(".big", box).remove();
     $("p", box).textContent = F.message;
+    const hb = $(".hintbox", box); let openH = -1;
+    (F.hints || []).forEach((txt, k) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "btn ghost"; b.textContent = "ヒント" + circled[k];
+      b.addEventListener("click", () => {
+        openH = openH === k ? -1 : k;
+        box.querySelectorAll(".hints .btn").forEach((x, j) => x.classList.toggle("on", j === openH));
+        hb.classList.toggle("off", openH < 0);
+        if (openH >= 0) hb.textContent = txt;
+      });
+      $(".hints", box).appendChild(b);
+    });
+    if (!(F.hints || []).length) $(".hints", box).remove();
     $("#app").appendChild(box);
     window.scrollTo(0, 0);
   }
@@ -371,6 +360,7 @@ function startCrossword(D) {
   // start on the first word
   const first = D.words[0];
   dir = first.dir; sel = first.cells[0];
+  resetIme();
   render();
   window.__cw = { fill, render, tryAnswer, reveal };  // handy for the self-test only
 }
